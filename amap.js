@@ -20,7 +20,17 @@ const AD_KEYS = new Set([
   "bannerad", "banner_ad", "popupad", "popup_ad", "popad",
   "adinfo", "ad_info", "adid", "ad_id", "adtype", "ad_type",
   "hotword", "hotwords", "hot_word", "hot_words", "searchhotword",
+  // AOCS 配置里的开屏/广告开关（data.splashscreen 等）
+  "splashscreencontrol", "splashview_config", "adstatementconfig",
+  "adcustomerretainarchitecture", "adimentryconfig", "advenueconfig",
+  "adperfswitch", "endnavic3adcard", "hotsaleconfig",
+  "marketing_resource_config", "feedback_banner", "nearby_business_popup",
+  "shortcut_popup_frequency", "tel_retention_popup",
 ]);
+
+// 字段名只要带这些词就删（覆盖 AOCS 里不断新增的广告配置项）
+const AD_KEY_PATTERN = /splash|marketing|hotsale|popup|_ad_|advert/i;
+const AD_CAMEL_PATTERN = /^ad[A-Z_]/;
 
 function isAdItem(item) {
   if (!item || typeof item !== "object" || Array.isArray(item)) return false;
@@ -40,7 +50,7 @@ function clean(node) {
   if (node && typeof node === "object") {
     const out = {};
     for (const [k, v] of Object.entries(node)) {
-      if (AD_KEYS.has(k.toLowerCase())) continue;
+      if (AD_KEYS.has(k.toLowerCase()) || AD_KEY_PATTERN.test(k) || AD_CAMEL_PATTERN.test(k)) continue;
       out[k] = clean(v);
     }
     return out;

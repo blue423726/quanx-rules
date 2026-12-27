@@ -36,12 +36,12 @@ const AD_KEYS = new Set([
 
 // 字段名只要带这些词就删（覆盖 AOCS/首页里不断新增的推广配置项）
 const AD_KEY_PATTERN =
-  /splash|marketing|hotsale|popup|_ad_|advert|coupon|banner|badge|reddot|red_dot|privilege|giftentry/i;
+  /splash|marketing|hotsale|popup|_ad_|advert|coupon|banner|badge|reddot|red_dot|privilege|giftentry|hichina|hi_china|floatwindow|floating|pendant/i;
 const AD_CAMEL_PATTERN = /^ad[A-Z_]/;
 
 // 卡片文案里出现这些词，基本就是推广卡片（领券/活动/福利类）
 const PROMO_TEXT =
-  /领券|红包|优惠券|限时|签到|积分|赚钱|抽奖|福利|补贴|特惠|秒杀|团购|会员专享|新人专享|免费领|活动专区|热门活动/;
+  /领券|红包|优惠券|优惠加油|领油券|限时|签到|积分|赚钱|抽奖|福利|补贴|特惠|秒杀|团购|会员专享|新人专享|免费领|活动专区|热门活动|Hi\s?China/i;
 
 function isAdItem(item) {
   if (!item || typeof item !== "object" || Array.isArray(item)) return false;
@@ -50,7 +50,7 @@ function isAdItem(item) {
     item.type || item.card_type || item.module_type || item.biz_type || ""
   ).toLowerCase();
   if (
-    /(^|[_-])(ad|ads|advert|promotion|promo|marketing|splash|banner|coupon|activity|feed|recommend)([_-]|$)/.test(
+    /(^|[_-])(ad|ads|advert|promotion|promo|marketing|splash|banner|coupon|activity|feed|recommend|hichina|float|pendant)([_-]|$)/.test(
       type
     )
   ) {

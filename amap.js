@@ -86,7 +86,7 @@ function clean(node) {
 
 // 临时调试：只上报字段名结构，不上报任何值
 try {
-  if (/aocs|main-page/.test(url) && typeof $notify === "function") {
+  if (typeof $notify === "function") {
     let info = "len=" + body.length;
     try {
       const o = JSON.parse(body);
@@ -94,6 +94,7 @@ try {
       if (o && o.data && typeof o.data === "object") info += " data=" + Object.keys(o.data).slice(0, 40).join(",");
       else if (o) info += " dataType=" + typeof o.data;
     } catch (e) { info += " parseFail head=" + body.slice(0, 24).replace(/[^\x20-\x7e]/g, "?"); }
+    console.log("[amap-debug] " + url + " " + info);
     $notify("高德调试", url.split("/").slice(-2).join("/"), info);
   }
 } catch (e) {}
